@@ -1,0 +1,28 @@
+# Frontend
+node_modules/
+dist/
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+.pytest_cache/
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# IDE and system
+.vscode/
+.idea/
+.DS_Store
+
+# Archives
+*.zip

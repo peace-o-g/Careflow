@@ -1,0 +1,74 @@
+[
+  {
+    "id": "E1",
+    "patientId": "P006",
+    "severity": "Critical",
+    "trigger": "Oxygen saturation dropped below 88%",
+    "reason": "Sudden desaturation detected during routine monitoring.",
+    "time": "2026-09-15T09:10:00",
+    "assignedDoctorId": "D1",
+    "facilityId": "F1",
+    "notes": "Oxygen support increased; specialist notified.",
+    "status": "Active"
+  },
+  {
+    "id": "E2",
+    "patientId": "P008",
+    "severity": "Critical",
+    "trigger": "Blood glucose critically low",
+    "reason": "Hypoglycemic episode reported by nursing staff.",
+    "time": "2026-09-15T07:55:00",
+    "assignedDoctorId": "D6",
+    "facilityId": "F5",
+    "notes": "Glucose administered; stabilizing.",
+    "status": "Being Handled"
+  },
+  {
+    "id": "E3",
+    "patientId": "P003",
+    "severity": "High",
+    "trigger": "Breathing difficulty worsened",
+    "reason": "Patient reported acute shortness of breath.",
+    "time": "2026-09-15T08:05:00",
+    "assignedDoctorId": "D2",
+    "facilityId": "F5",
+    "notes": "Under evaluation, oxygen support provided.",
+    "status": "Active"
+  },
+  {
+    "id": "E4",
+    "patientId": "P001",
+    "severity": "High",
+    "trigger": "Irregular heart rhythm observed",
+    "reason": "Cardiac monitor flagged arrhythmia.",
+    "time": "2026-09-14T22:20:00",
+    "assignedDoctorId": "D1",
+    "facilityId": "F1",
+    "notes": "ECG performed, medication adjusted.",
+    "status": "Resolved"
+  },
+  {
+    "id": "E5",
+    "patientId": "P009",
+    "severity": "Medium",
+    "trigger": "Elevated respiratory rate",
+    "reason": "Nurse observed labored breathing during rounds.",
+    "time": "2026-09-14T18:40:00",
+    "assignedDoctorId": "D2",
+    "facilityId": "F2",
+    "notes": "Nebulization administered, patient stabilized.",
+    "status": "Resolved"
+  },
+  {
+    "id": "E6",
+    "patientId": "P004",
+    "severity": "Medium",
+    "trigger": "Reported acute pain at surgical site",
+    "reason": "Patient-reported pain spike, 8/10 severity.",
+    "time": "2026-09-13T11:15:00",
+    "assignedDoctorId": "D5",
+    "facilityId": "F8",
+    "notes": "Pain management protocol adjusted.",
+    "status": "Resolved"
+  }
+]

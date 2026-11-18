@@ -1,0 +1,58 @@
+[
+  {
+    "id": "F1",
+    "name": "ICU — Wing A",
+    "type": "ICU",
+    "totalCapacity": 10,
+    "occupied": 8
+  },
+  {
+    "id": "F2",
+    "name": "ICU — Wing B",
+    "type": "ICU",
+    "totalCapacity": 8,
+    "occupied": 5
+  },
+  {
+    "id": "F3",
+    "name": "General Ward — 2nd Floor",
+    "type": "General Ward",
+    "totalCapacity": 40,
+    "occupied": 27
+  },
+  {
+    "id": "F4",
+    "name": "General Ward — 3rd Floor",
+    "type": "General Ward",
+    "totalCapacity": 40,
+    "occupied": 31
+  },
+  {
+    "id": "F5",
+    "name": "Emergency Bay",
+    "type": "Emergency",
+    "totalCapacity": 12,
+    "occupied": 4
+  },
+  {
+    "id": "F6",
+    "name": "Private Room — Suite 101–110",
+    "type": "Private Room",
+    "totalCapacity": 10,
+    "occupied": 6
+  },
+  {
+    "id": "F7",
+    "name": "Private Room — Suite 201–210",
+    "type": "Private Room",
+    "totalCapacity": 10,
+    "occupied": 9
+  },
+  {
+    "id": "F8",
+    "name": "Observation Unit",
+    "type": "Observation Unit",
+    "totalCapacity": 15,
+    "occupied": 7
+  }
+]

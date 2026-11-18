@@ -1,0 +1,254 @@
+[
+  {
+    "id": "PR001",
+    "patientId": "P001",
+    "date": "2026-09-12T08:00:00",
+    "parameter": "Heart Rate",
+    "value": "88 bpm",
+    "notes": "Slightly elevated after morning medication.",
+    "status": "Watch"
+  },
+  {
+    "id": "PR002",
+    "patientId": "P001",
+    "date": "2026-09-13T08:00:00",
+    "parameter": "Heart Rate",
+    "value": "82 bpm",
+    "notes": "Within normal range.",
+    "status": "Normal"
+  },
+  {
+    "id": "PR003",
+    "patientId": "P001",
+    "date": "2026-09-14T08:00:00",
+    "parameter": "Heart Rate",
+    "value": "91 bpm",
+    "notes": "Mild irregularity noted, ECG ordered.",
+    "status": "Concerning"
+  },
+  {
+    "id": "PR004",
+    "patientId": "P001",
+    "date": "2026-09-15T08:00:00",
+    "parameter": "Heart Rate",
+    "value": "85 bpm",
+    "notes": "Stabilized after medication adjustment.",
+    "status": "Watch"
+  },
+  {
+    "id": "PR005",
+    "patientId": "P001",
+    "date": "2026-09-12T08:00:00",
+    "parameter": "Blood Pressure",
+    "value": "142/92",
+    "notes": "Above target range.",
+    "status": "Watch"
+  },
+  {
+    "id": "PR006",
+    "patientId": "P001",
+    "date": "2026-09-14T08:00:00",
+    "parameter": "Blood Pressure",
+    "value": "136/88",
+    "notes": "Trending down towards target.",
+    "status": "Watch"
+  },
+  {
+    "id": "PR007",
+    "patientId": "P001",
+    "date": "2026-09-15T08:00:00",
+    "parameter": "Blood Pressure",
+    "value": "128/84",
+    "notes": "Close to target range.",
+    "status": "Normal"
+  },
+  {
+    "id": "PR008",
+    "patientId": "P001",
+    "date": "2026-09-15T07:00:00",
+    "parameter": "Oxygen Saturation",
+    "value": "95%",
+    "notes": "Stable on supplemental oxygen.",
+    "status": "Normal"
+  },
+  {
+    "id": "PR009",
+    "patientId": "P002",
+    "date": "2026-09-11T09:00:00",
+    "parameter": "Temperature",
+    "value": "37.8°C",
+    "notes": "Mild post-surgical fever.",
+    "status": "Watch"
+  },
+  {
+    "id": "PR010",
+    "patientId": "P002",
+    "date": "2026-09-13T09:00:00",
+    "parameter": "Temperature",
+    "value": "37.1°C",
+    "notes": "Fever resolving.",
+    "status": "Normal"
+  },
+  {
+    "id": "PR011",
+    "patientId": "P002",
+    "date": "2026-09-15T06:15:00",
+    "parameter": "Temperature",
+    "value": "36.8°C",
+    "notes": "Normal.",
+    "status": "Normal"
+  },
+  {
+    "id": "PR012",
+    "patientId": "P002",
+    "date": "2026-09-15T06:15:00",
+    "parameter": "Oxygen Saturation",
+    "value": "98%",
+    "notes": "Stable, no concerns.",
+    "status": "Normal"
+  },
+  {
+    "id": "PR013",
+    "patientId": "P003",
+    "date": "2026-09-14T10:00:00",
+    "parameter": "Oxygen Saturation",
+    "value": "91%",
+    "notes": "Below target, oxygen support started.",
+    "status": "Watch"
+  },
+  {
+    "id": "PR014",
+    "patientId": "P003",
+    "date": "2026-09-15T08:05:00",
+    "parameter": "Oxygen Saturation",
+    "value": "89%",
+    "notes": "Further decline, escalated to emergency review.",
+    "status": "Concerning"
+  },
+  {
+    "id": "PR015",
+    "patientId": "P003",
+    "date": "2026-09-15T08:05:00",
+    "parameter": "Heart Rate",
+    "value": "104 bpm",
+    "notes": "Elevated, consistent with respiratory distress.",
+    "status": "Concerning"
+  },
+  {
+    "id": "PR016",
+    "patientId": "P004",
+    "date": "2026-09-10T09:30:00",
+    "parameter": "Blood Pressure",
+    "value": "138/86",
+    "notes": "Slightly elevated post-op.",
+    "status": "Watch"
+  },
+  {
+    "id": "PR017",
+    "patientId": "P004",
+    "date": "2026-09-14T19:30:00",
+    "parameter": "Blood Pressure",
+    "value": "124/80",
+    "notes": "Within normal range.",
+    "status": "Normal"
+  },
+  {
+    "id": "PR018",
+    "patientId": "P005",
+    "date": "2026-09-05T12:00:00",
+    "parameter": "Temperature",
+    "value": "37.0°C",
+    "notes": "Normal, healing well.",
+    "status": "Normal"
+  },
+  {
+    "id": "PR019",
+    "patientId": "P005",
+    "date": "2026-09-14T12:00:00",
+    "parameter": "Temperature",
+    "value": "36.7°C",
+    "notes": "Normal.",
+    "status": "Normal"
+  },
+  {
+    "id": "PR020",
+    "patientId": "P006",
+    "date": "2026-09-15T06:00:00",
+    "parameter": "Oxygen Saturation",
+    "value": "90%",
+    "notes": "Borderline, monitoring closely.",
+    "status": "Watch"
+  },
+  {
+    "id": "PR021",
+    "patientId": "P006",
+    "date": "2026-09-15T09:10:00",
+    "parameter": "Oxygen Saturation",
+    "value": "86%",
+    "notes": "Sudden drop — emergency triggered.",
+    "status": "Concerning"
+  },
+  {
+    "id": "PR022",
+    "patientId": "P006",
+    "date": "2026-09-15T09:15:00",
+    "parameter": "Heart Rate",
+    "value": "112 bpm",
+    "notes": "Elevated in response to desaturation.",
+    "status": "Concerning"
+  },
+  {
+    "id": "PR023",
+    "patientId": "P007",
+    "date": "2026-09-14T16:45:00",
+    "parameter": "Temperature",
+    "value": "36.6°C",
+    "notes": "Normal, ready for discharge review.",
+    "status": "Normal"
+  },
+  {
+    "id": "PR024",
+    "patientId": "P008",
+    "date": "2026-09-15T07:50:00",
+    "parameter": "Blood Pressure",
+    "value": "96/60",
+    "notes": "Low, consistent with hypoglycemic episode.",
+    "status": "Concerning"
+  },
+  {
+    "id": "PR025",
+    "patientId": "P008",
+    "date": "2026-09-15T08:30:00",
+    "parameter": "Blood Pressure",
+    "value": "112/72",
+    "notes": "Improved after glucose administration.",
+    "status": "Watch"
+  },
+  {
+    "id": "PR026",
+    "patientId": "P009",
+    "date": "2026-09-14T18:40:00",
+    "parameter": "Oxygen Saturation",
+    "value": "93%",
+    "notes": "Slightly low, nebulization given.",
+    "status": "Watch"
+  },
+  {
+    "id": "PR027",
+    "patientId": "P009",
+    "date": "2026-09-15T05:50:00",
+    "parameter": "Oxygen Saturation",
+    "value": "95%",
+    "notes": "Improved after treatment.",
+    "status": "Normal"
+  },
+  {
+    "id": "PR028",
+    "patientId": "P010",
+    "date": "2026-09-14T14:20:00",
+    "parameter": "Blood Pressure",
+    "value": "118/76",
+    "notes": "Stable, no concerns.",
+    "status": "Normal"
+  }
+]

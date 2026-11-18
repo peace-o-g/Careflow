@@ -1,0 +1,122 @@
+[
+  {
+    "id": "DP1",
+    "name": "Low-Sodium Cardiac Support",
+    "patientId": "P001",
+    "dietaryRestrictions": "Low sodium, low saturated fat, diabetic-friendly",
+    "meals": {
+      "breakfast": "Oat porridge with berries, unsweetened tea",
+      "lunch": "Grilled fish, steamed vegetables, brown rice (small portion)",
+      "dinner": "Vegetable soup, whole-wheat roti, dal",
+      "snacks": "Unsalted almonds, sliced cucumber"
+    },
+    "notes": "Monitor blood glucose before and after meals.",
+    "adherencePercent": 76,
+    "createdDate": "2026-09-08"
+  },
+  {
+    "id": "DP2",
+    "name": "Post-Surgical Soft Diet",
+    "patientId": "P002",
+    "dietaryRestrictions": "Soft foods, high protein, low fiber initially",
+    "meals": {
+      "breakfast": "Scrambled eggs, plain toast",
+      "lunch": "Khichdi with curd",
+      "dinner": "Vegetable clear soup, mashed potato",
+      "snacks": "Banana, buttermilk"
+    },
+    "notes": "Gradually reintroduce fiber after 5 days.",
+    "adherencePercent": 88,
+    "createdDate": "2026-09-10"
+  },
+  {
+    "id": "DP3",
+    "name": "Renal-Friendly Plan",
+    "patientId": null,
+    "dietaryRestrictions": "Low potassium, low phosphorus, controlled protein",
+    "meals": {
+      "breakfast": "Rice porridge, apple slices",
+      "lunch": "Steamed rice, boiled cabbage, small portion chicken",
+      "dinner": "Vegetable pulao (low-potassium vegetables)",
+      "snacks": "Rice cakes"
+    },
+    "notes": "Template plan — assign and customize per lab values.",
+    "adherencePercent": 0,
+    "createdDate": "2026-09-02"
+  },
+  {
+    "id": "DP4",
+    "name": "Diabetic Balanced Plan",
+    "patientId": null,
+    "dietaryRestrictions": "Low glycemic index, controlled carbohydrates",
+    "meals": {
+      "breakfast": "Vegetable upma, unsweetened tea",
+      "lunch": "Multigrain roti, dal, salad",
+      "dinner": "Grilled paneer, sautéed greens",
+      "snacks": "Roasted chana"
+    },
+    "notes": "Template plan — pair with regular glucose monitoring.",
+    "adherencePercent": 0,
+    "createdDate": "2026-09-03"
+  },
+  {
+    "id": "DP5",
+    "name": "High-Protein Recovery Plan",
+    "patientId": "P005",
+    "dietaryRestrictions": "High protein for bone and tissue healing",
+    "meals": {
+      "breakfast": "Paneer bhurji, whole-wheat toast",
+      "lunch": "Chicken curry, brown rice, salad",
+      "dinner": "Lentil soup, grilled tofu",
+      "snacks": "Greek yogurt, mixed nuts"
+    },
+    "notes": "Encourage calcium and vitamin D rich foods.",
+    "adherencePercent": 91,
+    "createdDate": "2026-08-30"
+  },
+  {
+    "id": "DP6",
+    "name": "Geriatric Soft & Balanced Plan",
+    "patientId": "P010",
+    "dietaryRestrictions": "Easy to chew, calcium-rich, iron-rich",
+    "meals": {
+      "breakfast": "Semolina porridge, warm milk",
+      "lunch": "Soft khichdi, steamed spinach",
+      "dinner": "Vegetable stew, soft roti",
+      "snacks": "Stewed fruit"
+    },
+    "notes": "Watch for anemia-related fatigue; iron supplementation as advised.",
+    "adherencePercent": 84,
+    "createdDate": "2026-09-06"
+  },
+  {
+    "id": "DP7",
+    "name": "General Recovery Plan",
+    "patientId": "P007",
+    "dietaryRestrictions": "Balanced, immunity supporting",
+    "meals": {
+      "breakfast": "Vegetable poha, fresh juice",
+      "lunch": "Roti, mixed vegetable curry, curd",
+      "dinner": "Soup, grilled vegetables, rice",
+      "snacks": "Fresh fruit bowl"
+    },
+    "notes": "No restrictions beyond standard hospital hygiene guidance.",
+    "adherencePercent": 95,
+    "createdDate": "2026-09-11"
+  },
+  {
+    "id": "DP8",
+    "name": "Respiratory Support Plan",
+    "patientId": "P009",
+    "dietaryRestrictions": "Small frequent meals, low gas-forming foods",
+    "meals": {
+      "breakfast": "Idli with sambhar (mild)",
+      "lunch": "Rice, moong dal, steamed carrots",
+      "dinner": "Light vegetable soup, toast",
+      "snacks": "Herbal tea, plain crackers"
+    },
+    "notes": "Avoid large meals that restrict diaphragm movement.",
+    "adherencePercent": 68,
+    "createdDate": "2026-09-12"
+  }
+]

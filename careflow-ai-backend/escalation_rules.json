@@ -1,0 +1,70 @@
+{
+  "_README": "Configurable alert-suggestion rules. THE THRESHOLDS BELOW ARE ILLUSTRATIVE PLACEHOLDERS, NOT CLINICALLY REVIEWED. Before any real use they must be replaced/approved by qualified clinical staff, then set clinically_reviewed to true. Rules only produce SUGGESTIONS shown to staff; nothing here ever creates, escalates, or resolves an alert automatically.",
+  "rules": [
+    {
+      "id": "SPO2_LOW",
+      "parameter": "Oxygen Saturation",
+      "operator": "lt",
+      "threshold": 90,
+      "suggested_severity": "High",
+      "description": "Oxygen saturation below 90%",
+      "clinically_reviewed": false
+    },
+    {
+      "id": "SPO2_VERY_LOW",
+      "parameter": "Oxygen Saturation",
+      "operator": "lt",
+      "threshold": 88,
+      "suggested_severity": "Critical",
+      "description": "Oxygen saturation below 88%",
+      "clinically_reviewed": false
+    },
+    {
+      "id": "HR_HIGH",
+      "parameter": "Heart Rate",
+      "operator": "gt",
+      "threshold": 120,
+      "suggested_severity": "High",
+      "description": "Heart rate above 120 bpm",
+      "clinically_reviewed": false
+    },
+    {
+      "id": "HR_LOW",
+      "parameter": "Heart Rate",
+      "operator": "lt",
+      "threshold": 45,
+      "suggested_severity": "High",
+      "description": "Heart rate below 45 bpm",
+      "clinically_reviewed": false
+    },
+    {
+      "id": "TEMP_HIGH",
+      "parameter": "Temperature",
+      "operator": "gt",
+      "threshold": 39.5,
+      "suggested_severity": "Medium",
+      "description": "Temperature above 39.5 C",
+      "clinically_reviewed": false
+    },
+    {
+      "id": "SBP_LOW",
+      "parameter": "Blood Pressure",
+      "component": "systolic",
+      "operator": "lt",
+      "threshold": 90,
+      "suggested_severity": "High",
+      "description": "Systolic blood pressure below 90 mmHg",
+      "clinically_reviewed": false
+    },
+    {
+      "id": "SBP_HIGH",
+      "parameter": "Blood Pressure",
+      "component": "systolic",
+      "operator": "gt",
+      "threshold": 180,
+      "suggested_severity": "High",
+      "description": "Systolic blood pressure above 180 mmHg",
+      "clinically_reviewed": false
+    }
+  ]
+}

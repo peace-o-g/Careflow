@@ -1,0 +1,92 @@
+[
+  {
+    "id": "N1",
+    "type": "Emergency Alert",
+    "title": "Critical alert — Neha Kulkarni",
+    "message": "Oxygen saturation dropped below 88%. Immediate review required.",
+    "time": "2026-09-15T09:10:00",
+    "read": false,
+    "patientId": "P006"
+  },
+  {
+    "id": "N2",
+    "type": "Emergency Alert",
+    "title": "Critical alert — Divya Menon",
+    "message": "Hypoglycemic episode reported. Doctor assigned and en route.",
+    "time": "2026-09-15T07:55:00",
+    "read": false,
+    "patientId": "P008"
+  },
+  {
+    "id": "N3",
+    "type": "Follow-up Reminder",
+    "title": "Follow-up due — Rahul Sharma",
+    "message": "Scheduled cardiac follow-up at 2:00 PM today.",
+    "time": "2026-09-15T07:00:00",
+    "read": false,
+    "patientId": "P001"
+  },
+  {
+    "id": "N4",
+    "type": "Doctor Assignment",
+    "title": "Doctor assigned — Arjun Verma",
+    "message": "Dr. Rohan Kapoor has been assigned for respiratory evaluation.",
+    "time": "2026-09-15T06:30:00",
+    "read": true,
+    "patientId": "P003"
+  },
+  {
+    "id": "N5",
+    "type": "Progress Update",
+    "title": "Progress logged — Meera Joshi",
+    "message": "New recovery progress entry added: oxygen saturation stable at 98%.",
+    "time": "2026-09-15T06:15:00",
+    "read": true,
+    "patientId": "P002"
+  },
+  {
+    "id": "N6",
+    "type": "Facility Availability",
+    "title": "ICU Wing A nearing capacity",
+    "message": "ICU — Wing A is at 8 of 10 beds occupied.",
+    "time": "2026-09-15T05:45:00",
+    "read": false,
+    "patientId": null
+  },
+  {
+    "id": "N7",
+    "type": "Follow-up Reminder",
+    "title": "Follow-up due — Kavita Reddy",
+    "message": "Post-surgical review scheduled for tomorrow, 9:30 AM.",
+    "time": "2026-09-14T19:30:00",
+    "read": true,
+    "patientId": "P004"
+  },
+  {
+    "id": "N8",
+    "type": "Progress Update",
+    "title": "Progress logged — Sanjay Gupta",
+    "message": "Mobility assessment improved, recovery on track.",
+    "time": "2026-09-14T12:00:00",
+    "read": true,
+    "patientId": "P005"
+  },
+  {
+    "id": "N9",
+    "type": "Doctor Assignment",
+    "title": "Doctor assigned — Sunita Desai",
+    "message": "Dr. Sneha Iyer assigned for post-fall neurological review.",
+    "time": "2026-09-13T15:10:00",
+    "read": true,
+    "patientId": "P010"
+  },
+  {
+    "id": "N10",
+    "type": "Facility Availability",
+    "title": "Private Room Suite 201–210 nearly full",
+    "message": "9 of 10 private rooms occupied in Suite 201–210.",
+    "time": "2026-09-13T09:00:00",
+    "read": true,
+    "patientId": null
+  }
+]

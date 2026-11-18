@@ -1,0 +1,62 @@
+[
+  {
+    "id": "D1",
+    "name": "Dr. Anjali Mehta",
+    "specialization": "Cardiology",
+    "department": "Cardiac Care",
+    "availability": "Available",
+    "contactPhone": "+91 98200 11223",
+    "contactEmail": "anjali.mehta@careflow.demo",
+    "status": "Active"
+  },
+  {
+    "id": "D2",
+    "name": "Dr. Rohan Kapoor",
+    "specialization": "Pulmonology",
+    "department": "Respiratory Care",
+    "availability": "In Surgery",
+    "contactPhone": "+91 98200 33445",
+    "contactEmail": "rohan.kapoor@careflow.demo",
+    "status": "Active"
+  },
+  {
+    "id": "D3",
+    "name": "Dr. Priya Nair",
+    "specialization": "General Medicine",
+    "department": "Internal Medicine",
+    "availability": "Available",
+    "contactPhone": "+91 98200 55667",
+    "contactEmail": "priya.nair@careflow.demo",
+    "status": "Active"
+  },
+  {
+    "id": "D4",
+    "name": "Dr. Vikram Shah",
+    "specialization": "Orthopedics",
+    "department": "Musculoskeletal Care",
+    "availability": "On Leave",
+    "contactPhone": "+91 98200 77889",
+    "contactEmail": "vikram.shah@careflow.demo",
+    "status": "Active"
+  },
+  {
+    "id": "D5",
+    "name": "Dr. Sneha Iyer",
+    "specialization": "Neurology",
+    "department": "Neurosciences",
+    "availability": "Available",
+    "contactPhone": "+91 98200 99001",
+    "contactEmail": "sneha.iyer@careflow.demo",
+    "status": "Active"
+  },
+  {
+    "id": "D6",
+    "name": "Dr. Karan Malhotra",
+    "specialization": "Emergency Medicine",
+    "department": "Emergency & Trauma",
+    "availability": "Off Duty",
+    "contactPhone": "+91 98200 22114",
+    "contactEmail": "karan.malhotra@careflow.demo",
+    "status": "Active"
+  }
+]
