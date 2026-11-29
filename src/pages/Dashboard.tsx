@@ -42,7 +42,7 @@ export default function Dashboard() {
         </div>
       </div>
 
-      <div className="mt-6 grid grid-cols-1 gap-4 lg:grid-cols-3">
+      <div className="mt-6 grid grid-cols-1 gap-4 xl:grid-cols-3">
         <RecentUpdatesPanel patients={patients} />
         <FollowUpsPanel patients={patients} />
         <EmergencyAlertsPanel

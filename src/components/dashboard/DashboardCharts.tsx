@@ -51,7 +51,7 @@ export function PatientOverviewChart({ patients }: { patients: Patient[] }) {
               contentStyle={{ borderRadius: 8, borderColor: '#DEE7E8', fontSize: 12 }}
               cursor={{ fill: '#F0FAFA' }}
             />
-            <Bar dataKey="count" radius={[4, 4, 0, 0]}>
+            <Bar isAnimationActive={false} dataKey="count" radius={[4, 4, 0, 0]}>
               {data.map((entry) => (
                 <Cell key={entry.status} fill={STATUS_COLORS[entry.status] ?? '#159AA6'} />
               ))}
@@ -88,7 +88,7 @@ export function ProgressOverviewChart({ patients }: { patients: Patient[] }) {
               formatter={(value: number) => [`${value}%`, 'Progress']}
               cursor={{ fill: '#F0FAFA' }}
             />
-            <Bar dataKey="progress" fill="#159AA6" radius={[0, 4, 4, 0]} />
+            <Bar isAnimationActive={false} dataKey="progress" fill="#159AA6" radius={[0, 4, 4, 0]} />
           </BarChart>
         </ResponsiveContainer>
       </div>
@@ -112,7 +112,7 @@ export function EmergencyBreakdownChart({ emergencies }: { emergencies: Emergenc
       <div className="mt-4 h-64">
         <ResponsiveContainer width="100%" height="100%">
           <PieChart>
-            <Pie data={data} dataKey="count" nameKey="severity" innerRadius={50} outerRadius={78} paddingAngle={3}>
+            <Pie isAnimationActive={false} data={data} dataKey="count" nameKey="severity" innerRadius={50} outerRadius={78} paddingAngle={3}>
               {data.map((entry) => (
                 <Cell key={entry.severity} fill={SEVERITY_COLORS[entry.severity] ?? '#159AA6'} />
               ))}

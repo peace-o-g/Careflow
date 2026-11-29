@@ -64,7 +64,7 @@ def risk_prediction(
     except ModelNotTrainedError as exc:
         raise HTTPException(status_code=status.HTTP_503_SERVICE_UNAVAILABLE, detail=str(exc)) from exc
     except InsufficientDataError as exc:
-        raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail=str(exc)) from exc
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
 
     return AIRiskPredictionOut(
         patient_id=patient_id,

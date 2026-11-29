@@ -26,7 +26,7 @@ import ProgressTimeline from '../components/progress/ProgressTimeline';
 export default function PatientDetails() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
-  const { getPatient, getDoctor, getFacility, getDietPlan, progress, notifications } = useApp();
+  const { currentUser, getPatient, getDoctor, getFacility, getDietPlan, progress, notifications } = useApp();
 
   const patient = getPatient(id ?? null);
 
@@ -89,15 +89,15 @@ export default function PatientDetails() {
           <button onClick={() => setEditOpen(true)} className="flex items-center gap-1.5 rounded-md border border-line px-3 py-2 text-sm font-medium text-ink-700 hover:bg-line-soft">
             <Pencil size={14} /> Edit Patient
           </button>
-          <button onClick={() => setAssignDoctorOpen(true)} className="flex items-center gap-1.5 rounded-md border border-line px-3 py-2 text-sm font-medium text-ink-700 hover:bg-line-soft">
+          {currentUser?.role !== 'Nurse' && <button onClick={() => setAssignDoctorOpen(true)} className="flex items-center gap-1.5 rounded-md border border-line px-3 py-2 text-sm font-medium text-ink-700 hover:bg-line-soft">
             <Stethoscope size={14} /> Assign Doctor
-          </button>
-          <button onClick={() => setAssignFacilityOpen(true)} className="flex items-center gap-1.5 rounded-md border border-line px-3 py-2 text-sm font-medium text-ink-700 hover:bg-line-soft">
+          </button>}
+          {currentUser?.role !== 'Nurse' && <button onClick={() => setAssignFacilityOpen(true)} className="flex items-center gap-1.5 rounded-md border border-line px-3 py-2 text-sm font-medium text-ink-700 hover:bg-line-soft">
             <Building2 size={14} /> Assign Facility
-          </button>
-          <button onClick={() => setAssignDietOpen(true)} className="flex items-center gap-1.5 rounded-md border border-line px-3 py-2 text-sm font-medium text-ink-700 hover:bg-line-soft">
+          </button>}
+          {currentUser?.role !== 'Nurse' && <button onClick={() => setAssignDietOpen(true)} className="flex items-center gap-1.5 rounded-md border border-line px-3 py-2 text-sm font-medium text-ink-700 hover:bg-line-soft">
             <Utensils size={14} /> Assign Diet
-          </button>
+          </button>}
           <button onClick={() => setProgressOpen(true)} className="flex items-center gap-1.5 rounded-md border border-line px-3 py-2 text-sm font-medium text-ink-700 hover:bg-line-soft">
             <Activity size={14} /> Add Progress Update
           </button>

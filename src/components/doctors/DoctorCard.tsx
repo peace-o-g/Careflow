@@ -1,3 +1,4 @@
+import { useApp } from '../../context/AppContext';
 import React from 'react';
 import { Phone, Mail, Users, Eye, UserPlus, Pencil } from 'lucide-react';
 import type { Doctor } from '../../types';
@@ -23,6 +24,8 @@ export default function DoctorCard({
   onAssignPatient: () => void;
   onEdit: () => void;
 }) {
+  const { currentUser } = useApp();
+
   return (
     <div className="flex flex-col rounded-card border border-line bg-surface p-5 shadow-panel">
       <div className="flex items-start justify-between gap-3">
@@ -64,12 +67,12 @@ export default function DoctorCard({
         <button onClick={onView} className="flex items-center justify-center gap-1.5 rounded-md border border-line py-2 text-xs font-medium text-ink-700 hover:bg-line-soft">
           <Eye size={13} /> View
         </button>
-        <button onClick={onAssignPatient} className="flex items-center justify-center gap-1.5 rounded-md border border-line py-2 text-xs font-medium text-ink-700 hover:bg-line-soft">
+        {currentUser?.role !== 'Nurse' && <button onClick={onAssignPatient} className="flex items-center justify-center gap-1.5 rounded-md border border-line py-2 text-xs font-medium text-ink-700 hover:bg-line-soft">
           <UserPlus size={13} /> Assign
-        </button>
-        <button onClick={onEdit} className="flex items-center justify-center gap-1.5 rounded-md border border-line py-2 text-xs font-medium text-ink-700 hover:bg-line-soft">
+        </button>}
+        {currentUser?.role !== 'Nurse' && <button onClick={onEdit} className="flex items-center justify-center gap-1.5 rounded-md border border-line py-2 text-xs font-medium text-ink-700 hover:bg-line-soft">
           <Pencil size={13} /> Edit
-        </button>
+        </button>}
       </div>
     </div>
   );

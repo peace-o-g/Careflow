@@ -15,6 +15,7 @@ export function AssignDoctorModal({
 }) {
   const { doctors, assignDoctorToPatient } = useApp();
   const [doctorId, setDoctorId] = useState('');
+  const [saveError, setSaveError] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
 
@@ -33,10 +34,13 @@ export function AssignDoctorModal({
       setError('Please select a doctor.');
       return;
     }
+    setSaveError('');
     setSubmitting(true);
     try {
       await assignDoctorToPatient(patient.id, doctorId);
       onClose();
+    } catch (err) {
+      setSaveError(err instanceof Error ? err.message : 'Unable to save. Try again.');
     } finally {
       setSubmitting(false);
     }
@@ -45,6 +49,7 @@ export function AssignDoctorModal({
   return (
     <Modal open={open} onClose={onClose} title="Assign Doctor" description={`Assign a doctor to ${patient.name}.`}>
       <form onSubmit={handleSubmit} className="space-y-4">
+        {saveError && <p role="alert" className="text-sm text-critical">{saveError}</p>}
         <SelectField
           label="Doctor"
           value={doctorId}
@@ -77,6 +82,7 @@ export function AssignFacilityModal({
 }) {
   const { facilities, assignFacilityToPatient } = useApp();
   const [facilityId, setFacilityId] = useState('');
+  const [saveError, setSaveError] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
 
@@ -100,10 +106,13 @@ export function AssignFacilityModal({
       setError('This facility is at full capacity. Choose another.');
       return;
     }
+    setSaveError('');
     setSubmitting(true);
     try {
       await assignFacilityToPatient(patient.id, facilityId);
       onClose();
+    } catch (err) {
+      setSaveError(err instanceof Error ? err.message : 'Unable to save. Try again.');
     } finally {
       setSubmitting(false);
     }
@@ -112,6 +121,7 @@ export function AssignFacilityModal({
   return (
     <Modal open={open} onClose={onClose} title="Assign Facility" description={`Assign a bed or unit to ${patient.name}.`}>
       <form onSubmit={handleSubmit} className="space-y-4">
+        {saveError && <p role="alert" className="text-sm text-critical">{saveError}</p>}
         <SelectField
           label="Facility"
           value={facilityId}
@@ -147,6 +157,7 @@ export function AssignDietModal({
 }) {
   const { dietPlans, assignDietToPatient } = useApp();
   const [dietPlanId, setDietPlanId] = useState('');
+  const [saveError, setSaveError] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
 
@@ -165,10 +176,13 @@ export function AssignDietModal({
       setError('Please select a diet plan.');
       return;
     }
+    setSaveError('');
     setSubmitting(true);
     try {
       await assignDietToPatient(patient.id, dietPlanId);
       onClose();
+    } catch (err) {
+      setSaveError(err instanceof Error ? err.message : 'Unable to save. Try again.');
     } finally {
       setSubmitting(false);
     }
@@ -177,6 +191,7 @@ export function AssignDietModal({
   return (
     <Modal open={open} onClose={onClose} title="Assign Diet Plan" description={`Assign a diet plan to ${patient.name}.`}>
       <form onSubmit={handleSubmit} className="space-y-4">
+        {saveError && <p role="alert" className="text-sm text-critical">{saveError}</p>}
         <SelectField
           label="Diet Plan"
           value={dietPlanId}

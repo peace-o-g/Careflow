@@ -8,6 +8,8 @@ from fastapi import Depends, HTTPException, status
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from sqlalchemy.orm import Session
 
+from hashlib import sha256
+
 import models
 from database import get_db
 from enums import Role
@@ -33,6 +35,8 @@ def get_current_user(
     except TokenError as exc:
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail=str(exc)) from exc
 
+    if db.get(models.RevokedSession, sha256(credentials.credentials.encode()).hexdigest()):
+        raise HTTPException(401, "Session has ended. Sign in again.")
     user_id = payload.get("sub")
     user = db.get(models.User, user_id) if user_id else None
     if user is None or not user.is_active:

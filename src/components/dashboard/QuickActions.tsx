@@ -1,3 +1,4 @@
+import { useApp } from '../../context/AppContext';
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { UserPlus, Stethoscope, Building2, Utensils, Siren } from 'lucide-react';
@@ -11,13 +12,14 @@ const actions = [
 ];
 
 export default function QuickActions() {
+  const { currentUser } = useApp();
   const navigate = useNavigate();
 
   return (
     <div className="rounded-card border border-line bg-surface p-5 shadow-panel">
       <h3 className="text-sm font-semibold text-ink-900">Quick actions</h3>
       <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-1">
-        {actions.map(({ label, icon: Icon, to }) => (
+        {actions.filter(action => currentUser?.role !== 'Nurse' || ['Add Patient', 'View Emergency Cases'].includes(action.label)).map(({ label, icon: Icon, to }) => (
           <button
             key={label}
             onClick={() => navigate(to)}

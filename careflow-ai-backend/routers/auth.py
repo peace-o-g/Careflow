@@ -2,15 +2,18 @@
 Authentication endpoints.
 
 POST /api/auth/login   — email + password + role -> JWT + user profile
-POST /api/auth/logout  — stateless (JWT has no server-side session to kill);
-                         kept as a real endpoint so the frontend has a single
-                         place to call, and so a future token-blacklist can
-                         be added here without changing the frontend.
+POST /api/auth/logout  — revoke this session until its signed token expires.
 GET  /api/auth/me      — resolve the current token back into a user profile
                          (used to restore a session after a page refresh).
 POST /api/auth/register — Admin-only: create a new staff login.
 """
 from __future__ import annotations
+
+from hashlib import sha256
+from time import time
+from fastapi.security import HTTPAuthorizationCredentials
+from services.deps import bearer_scheme
+from services.security import decode_access_token
 
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
@@ -64,12 +67,13 @@ def login(payload: LoginRequest, db: Session = Depends(get_db)):
 
 
 @router.post("/logout", response_model=SimpleOk)
-def logout(_current_user: models.User = Depends(get_current_user)):
-    # JWTs are stateless/self-expiring in this implementation; there is no
-    # server-side session to invalidate. The frontend discards its stored
-    # token on logout. (A production deployment wanting immediate
-    # revocation would add a token-blacklist table and check it in
-    # get_current_user.)
+def logout(credentials: HTTPAuthorizationCredentials = Depends(bearer_scheme),
+           _user: models.User = Depends(get_current_user), db: Session = Depends(get_db)):
+    raw = credentials.credentials
+    db.query(models.RevokedSession).filter(models.RevokedSession.expires_at <= int(time())).delete()
+    db.merge(models.RevokedSession(token_hash=sha256(raw.encode()).hexdigest(),
+                                   expires_at=decode_access_token(raw)["exp"]))
+    db.commit()
     return SimpleOk()
 
 
@@ -85,6 +89,8 @@ def me(current_user: models.User = Depends(get_current_user)):
     dependencies=[Depends(require_roles(Role.ADMIN))],
 )
 def register(payload: RegisterUserRequest, db: Session = Depends(get_db)):
+    if len(payload.password.encode("utf-8")) > 72:
+        raise HTTPException(422, "Password must be at most 72 UTF-8 bytes.")
     existing = db.query(models.User).filter(models.User.email == payload.email.lower()).first()
     if existing:
         raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="Email already registered.")

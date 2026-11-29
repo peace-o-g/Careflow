@@ -1,3 +1,4 @@
+import { useApp } from '../../context/AppContext';
 import React from 'react';
 import { Utensils, Pencil, UserPlus } from 'lucide-react';
 import type { DietPlan } from '../../types';
@@ -14,6 +15,8 @@ export default function DietPlanCard({
   onEdit: () => void;
   onAssign: () => void;
 }) {
+  const { currentUser } = useApp();
+
   return (
     <div className="flex flex-col rounded-card border border-line bg-surface p-5 shadow-panel">
       <div className="flex items-start justify-between gap-3">
@@ -61,12 +64,12 @@ export default function DietPlanCard({
       )}
 
       <div className="mt-4 grid grid-cols-2 gap-2">
-        <button onClick={onEdit} className="flex items-center justify-center gap-1.5 rounded-md border border-line py-2 text-xs font-medium text-ink-700 hover:bg-line-soft">
+        {currentUser?.role !== 'Nurse' && <button onClick={onEdit} className="flex items-center justify-center gap-1.5 rounded-md border border-line py-2 text-xs font-medium text-ink-700 hover:bg-line-soft">
           <Pencil size={13} /> Edit
-        </button>
-        <button onClick={onAssign} className="flex items-center justify-center gap-1.5 rounded-md border border-line py-2 text-xs font-medium text-ink-700 hover:bg-line-soft">
+        </button>}
+        {currentUser?.role !== 'Nurse' && <button onClick={onAssign} className="flex items-center justify-center gap-1.5 rounded-md border border-line py-2 text-xs font-medium text-ink-700 hover:bg-line-soft">
           <UserPlus size={13} /> Assign
-        </button>
+        </button>}
       </div>
     </div>
   );

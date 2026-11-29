@@ -24,6 +24,8 @@ from routers import (
     doctors,
     emergencies,
     facilities,
+    handovers,
+    workspace,
     notifications,
     patients,
     progress,
@@ -87,7 +89,7 @@ async def unhandled_error_handler(_request: Request, exc: Exception):
 
 
 API_PREFIX = "/api"
-for module in (auth, patients, doctors, facilities, diet_plans, progress, emergencies, notifications, ai):
+for module in (auth, patients, doctors, facilities, diet_plans, progress, emergencies, notifications, ai, handovers, workspace):
     app.include_router(module.router, prefix=API_PREFIX)
 
 
@@ -96,6 +98,23 @@ def health():
     return {"status": "ok"}
 
 
-@app.get("/", include_in_schema=False)
-def root():
+# Serve the built UI and API on one local origin. Deep links survive refresh.
+from pathlib import Path
+from fastapi import HTTPException
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
+
+dist = Path(__file__).resolve().parent.parent / "dist"
+if (dist / "assets").is_dir():
+    app.mount("/assets", StaticFiles(directory=dist / "assets"), name="assets")
+
+
+@app.get("/{route:path}", include_in_schema=False)
+def frontend(route: str):
+    if route == "api" or route.startswith("api/"):
+        raise HTTPException(404, "Unknown API endpoint.")
+    if route == "favicon.svg" and (dist / route).is_file():
+        return FileResponse(dist / route)
+    if (dist / "index.html").is_file():
+        return FileResponse(dist / "index.html", headers={"Cache-Control": "no-cache"})
     return RedirectResponse(url="/docs")

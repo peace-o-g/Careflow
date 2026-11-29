@@ -94,6 +94,8 @@ def create_patient(
     if payload.diet_plan_id and not db.get(models.DietPlan, payload.diet_plan_id):
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="dietPlanId not found.")
 
+    if user.role == Role.NURSE and any((payload.assigned_doctor_id, payload.facility_id, payload.diet_plan_id)):
+        raise HTTPException(403, "Assignment requires an administrator or doctor.")
     patient = models.Patient(
         id=generate_next_id(db, models.Patient, "P", width=3),
         last_update=dt.datetime.utcnow(),
@@ -112,6 +114,16 @@ def create_patient(
                 assigned_by=user.name,
             )
         )
+    if payload.facility_id:
+        facility = db.get(models.Facility, payload.facility_id)
+        if facility.occupied >= facility.total_capacity:
+            raise HTTPException(409, "Facility is at full capacity.")
+        facility.occupied += 1
+    if payload.diet_plan_id:
+        plan = db.get(models.DietPlan, payload.diet_plan_id)
+        if plan.patient_id:
+            raise HTTPException(409, "Diet plan is already assigned.")
+        plan.patient_id = patient.id
     db.commit()
     db.refresh(patient)
     return patient
@@ -132,14 +144,12 @@ def update_patient(
     user: models.User = Depends(require_roles(*STAFF_ALL)),
 ):
     patient = _get_patient_or_404(db, patient_id)
-    if payload.assigned_doctor_id and not db.get(models.Doctor, payload.assigned_doctor_id):
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="assignedDoctorId not found.")
-    if payload.facility_id and not db.get(models.Facility, payload.facility_id):
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="facilityId not found.")
-    if payload.diet_plan_id and not db.get(models.DietPlan, payload.diet_plan_id):
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="dietPlanId not found.")
-    record_doctor_change(db, patient, payload.assigned_doctor_id, user.name)
-    for field, value in payload.model_dump().items():
+    if payload.last_update is not None and payload.last_update != patient.last_update:
+        raise HTTPException(409, "Another staff member updated this record. Reopen it before saving.")
+    assignments = {"assigned_doctor_id", "facility_id", "diet_plan_id"}
+    if any(getattr(payload, key) != getattr(patient, key) for key in assignments):
+        raise HTTPException(403 if user.role == Role.NURSE else 409, "Use the assignment actions to change a doctor, facility or diet.")
+    for field, value in payload.model_dump(exclude=assignments | {"last_update"}).items():
         setattr(patient, field, value)
     patient.last_update = dt.datetime.utcnow()
     db.commit()
@@ -154,6 +164,11 @@ def delete_patient(
     _user: models.User = Depends(require_roles(Role.ADMIN)),
 ):
     patient = _get_patient_or_404(db, patient_id)
+    if db.query(models.Handover.id).filter_by(patient_id=patient_id).first():
+        raise HTTPException(409, "This patient has recorded handovers. Keep their record for the shift history.")
+    if patient.facility and patient.facility.occupied > 0:
+        patient.facility.occupied -= 1
+    db.query(models.DietPlan).filter_by(patient_id=patient_id).update({"patient_id": None})
     db.delete(patient)
     db.commit()
     return None
@@ -173,6 +188,11 @@ def assign_doctor(
     record_doctor_change(db, patient, doctor.id, user.name)
     patient.assigned_doctor_id = doctor.id
     patient.last_update = dt.datetime.utcnow()
+    # Keep open alerts aligned with the current care assignment.
+    db.query(models.EmergencyRecord).filter(
+        models.EmergencyRecord.patient_id == patient.id,
+        models.EmergencyRecord.status != "Resolved",
+    ).update({"assigned_doctor_id": doctor.id})
     db.commit()
     db.refresh(patient)
     return patient
@@ -224,6 +244,11 @@ def assign_facility(
 
     patient.facility_id = facility.id
     patient.last_update = dt.datetime.utcnow()
+    # Keep open alerts aligned with the current care assignment.
+    db.query(models.EmergencyRecord).filter(
+        models.EmergencyRecord.patient_id == patient.id,
+        models.EmergencyRecord.status != "Resolved",
+    ).update({"facility_id": facility.id})
     db.commit()
     db.refresh(patient)
     return patient
@@ -241,6 +266,8 @@ def assign_diet(
     if plan is None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Diet plan not found.")
 
+    db.query(models.Patient).filter(models.Patient.diet_plan_id == plan.id, models.Patient.id != patient.id).update({"diet_plan_id": None})
+    db.query(models.DietPlan).filter(models.DietPlan.patient_id == patient.id, models.DietPlan.id != plan.id).update({"patient_id": None})
     patient.diet_plan_id = plan.id
     plan.patient_id = patient.id
     patient.last_update = dt.datetime.utcnow()

@@ -78,6 +78,7 @@ def create_diet_plan(
     if payload.patient_id:
         patient = db.get(models.Patient, payload.patient_id)
         db.flush()
+        db.query(models.DietPlan).filter(models.DietPlan.patient_id == patient.id, models.DietPlan.id != plan.id).update({"patient_id": None})
         patient.diet_plan_id = plan.id
     db.commit()
     db.refresh(plan)
@@ -105,7 +106,12 @@ def update_diet_plan(
     _check_patient_exists(db, payload.patient_id)
 
     plan.name = payload.name
-    plan.patient_id = payload.patient_id
+    if plan.patient_id != payload.patient_id:
+        db.query(models.Patient).filter_by(diet_plan_id=plan.id).update({"diet_plan_id": None})
+        if payload.patient_id:
+            db.query(models.DietPlan).filter_by(patient_id=payload.patient_id).update({"patient_id": None})
+            db.get(models.Patient, payload.patient_id).diet_plan_id = plan.id
+        plan.patient_id = payload.patient_id
     plan.dietary_restrictions = payload.dietary_restrictions
     plan.breakfast = payload.meals.breakfast
     plan.lunch = payload.meals.lunch

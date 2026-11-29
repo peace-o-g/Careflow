@@ -28,6 +28,7 @@ export default function EmergencyModal({
   const [facilityId, setFacilityId] = useState('');
   const [notes, setNotes] = useState('');
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const [saveError, setSaveError] = useState('');
   const [submitting, setSubmitting] = useState(false);
 
   useEffect(() => {
@@ -52,6 +53,7 @@ export default function EmergencyModal({
     setErrors(next);
     if (Object.keys(next).length > 0) return;
 
+    setSaveError('');
     setSubmitting(true);
     try {
       await addEmergency({
@@ -64,6 +66,8 @@ export default function EmergencyModal({
         notes: notes.trim(),
       });
       onClose();
+    } catch (err) {
+      setSaveError(err instanceof Error ? err.message : 'Unable to save. Try again.');
     } finally {
       setSubmitting(false);
     }
@@ -74,6 +78,7 @@ export default function EmergencyModal({
   return (
     <Modal open={open} onClose={onClose} title="Create Emergency Alert" description="Escalate a patient to the Emergency Center.">
       <form onSubmit={handleSubmit} className="space-y-4">
+        {saveError && <p role="alert" className="text-sm text-critical">{saveError}</p>}
         {lockedPatient ? (
           <div>
             <span className="mb-1.5 block text-sm font-medium text-ink-700">Patient</span>

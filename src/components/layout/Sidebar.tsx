@@ -1,7 +1,7 @@
 import React from 'react';
 import { NavLink } from 'react-router-dom';
 import {
-  LayoutDashboard,
+  LayoutDashboard, ClipboardList,
   Users,
   Stethoscope,
   Building2,
@@ -18,6 +18,7 @@ import { useApp } from '../../context/AppContext';
 
 const navItems = [
   { to: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
+  { to: '/handovers', label: 'Shift handover', icon: ClipboardList },
   { to: '/patients', label: 'Patients', icon: Users },
   { to: '/doctors', label: 'Doctors', icon: Stethoscope },
   { to: '/facilities', label: 'Facilities', icon: Building2 },

@@ -69,6 +69,7 @@ export function AssignPatientToDoctorModal({ open, onClose, doctor }: { open: bo
   const { patients, assignDoctorToPatient } = useApp();
   const [patientId, setPatientId] = useState('');
   const [error, setError] = useState('');
+  const [saveError, setSaveError] = useState('');
   const [submitting, setSubmitting] = useState(false);
 
   useEffect(() => {
@@ -86,10 +87,13 @@ export function AssignPatientToDoctorModal({ open, onClose, doctor }: { open: bo
       setError('Please select a patient.');
       return;
     }
+    setSaveError('');
     setSubmitting(true);
     try {
       await assignDoctorToPatient(patientId, doctor.id);
       onClose();
+    } catch (err) {
+      setSaveError(err instanceof Error ? err.message : 'Unable to save. Try again.');
     } finally {
       setSubmitting(false);
     }
@@ -98,6 +102,7 @@ export function AssignPatientToDoctorModal({ open, onClose, doctor }: { open: bo
   return (
     <Modal open={open} onClose={onClose} title="Assign Patient" description={`Assign a patient to ${doctor.name}.`}>
       <form onSubmit={handleSubmit} className="space-y-4">
+        {saveError && <p role="alert" className="text-sm text-critical">{saveError}</p>}
         <SelectField
           label="Patient"
           value={patientId}
@@ -129,6 +134,7 @@ const availabilityOptions: { value: DoctorAvailability; label: string }[] = [
 export function EditDoctorModal({ open, onClose, doctor }: { open: boolean; onClose: () => void; doctor: Doctor | null }) {
   const { editDoctor } = useApp();
   const [availability, setAvailability] = useState<DoctorAvailability | ''>('');
+  const [saveError, setSaveError] = useState('');
   const [submitting, setSubmitting] = useState(false);
 
   useEffect(() => {
@@ -140,10 +146,13 @@ export function EditDoctorModal({ open, onClose, doctor }: { open: boolean; onCl
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!availability) return;
+    setSaveError('');
     setSubmitting(true);
     try {
       await editDoctor({ ...doctor, availability });
       onClose();
+    } catch (err) {
+      setSaveError(err instanceof Error ? err.message : 'Unable to save. Try again.');
     } finally {
       setSubmitting(false);
     }
@@ -152,6 +161,7 @@ export function EditDoctorModal({ open, onClose, doctor }: { open: boolean; onCl
   return (
     <Modal open={open} onClose={onClose} title="Edit Doctor" description={doctor.name}>
       <form onSubmit={handleSubmit} className="space-y-4">
+        {saveError && <p role="alert" className="text-sm text-critical">{saveError}</p>}
         <SelectField label="Availability" value={availability} onChange={(v) => setAvailability(v as DoctorAvailability)} options={availabilityOptions} required />
         <div className="flex justify-end gap-2 border-t border-line pt-4">
           <button type="button" onClick={onClose} className="rounded-md border border-line px-4 py-2 text-sm font-medium text-ink-700 hover:bg-line-soft">

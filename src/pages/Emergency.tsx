@@ -12,7 +12,7 @@ import { AssignDoctorModal, AssignFacilityModal } from '../components/patients/A
 import type { EmergencyRecord } from '../types';
 
 export default function Emergency() {
-  const { emergencies, getPatient, getDoctor, getFacility, resolveEmergency, escalateEmergency } = useApp();
+  const { emergencies, getPatient, getDoctor, getFacility, resolveEmergency, escalateEmergency, pushToast } = useApp();
   const navigate = useNavigate();
 
   const [statusFilter, setStatusFilter] = useState<'all' | 'active' | 'resolved'>('active');
@@ -87,7 +87,7 @@ export default function Emergency() {
               onViewPatient={() => navigate(`/patients/${record.patientId}`)}
               onAssignDoctor={() => setAssignDoctorFor(record)}
               onAssignFacility={() => setAssignFacilityFor(record)}
-              onEscalate={() => escalateEmergency(record.id)}
+              onEscalate={() => escalateEmergency(record.id).catch(err => pushToast('error', err.message))}
               onResolve={() => setResolveTarget(record)}
             />
           ))
@@ -110,8 +110,9 @@ export default function Emergency() {
       <ConfirmDialog
         open={!!resolveTarget}
         onCancel={() => setResolveTarget(null)}
-        onConfirm={() => {
-          if (resolveTarget) resolveEmergency(resolveTarget.id);
+        onConfirm={async () => {
+          try { if (resolveTarget) await resolveEmergency(resolveTarget.id); }
+          catch (err) { pushToast('error', err instanceof Error ? err.message : 'Save failed.'); return; }
           setResolveTarget(null);
         }}
         title="Mark emergency as resolved?"

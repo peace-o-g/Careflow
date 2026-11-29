@@ -1,179 +1,31 @@
-# CareFlow AI — Intelligent Patient Support & Healthcare Management System
+# CareFlow local evaluation
 
-A frontend healthcare workflow and patient-support dashboard, built as a BCA
-major project. It helps authorized healthcare staff (Admin / Doctor / Nurse)
-manage patients, assign doctors and facilities, assign diet plans, monitor
-patient progress, and handle emergency escalation — all on local mock data.
+CareFlow runs a React desktop workspace and FastAPI on one local address. The API saves changes in SQLite. This edition supports one shared ward with fictional patient records. All signed-in staff can view the ward. Administrators can create staff accounts and remove patients. Some write actions are restricted by role.
 
-> **Academic project — not a real medical system.** CareFlow AI does not
-> diagnose disease, prescribe medication, or replace a doctor. Its
-> "AI-Assisted Patient Support" panel only generates a **workflow-level**
-> suggestion (priority, monitoring frequency, whether staff should follow
-> up) from data already on the patient's record. Every screen that shows an
-> AI result also shows: *"AI-generated decision support. Final medical
-> decisions must be made by qualified healthcare professionals."*
+## Windows setup
 
----
+1. Install 64-bit Python 3.12 with the Python launcher. Extract the whole ZIP into a writable folder.
+2. Open the folder containing `start_careflow.py` in VS Code. Open **Terminal → New Terminal**.
+3. Run `py -3.12 start_careflow.py`. The first launch downloads Python dependencies, creates a private virtual environment, creates the database and seeds fictional records. Keep this terminal open.
+4. Open a second terminal and run `py -3.12 start_careflow.py --accounts`. Copy the email and password for one role and select that role at login. These credentials are unique to your local installation. Keep the output private.
+5. Open **http://127.0.0.1:8000**. To stop, press Ctrl+C in the server terminal. Use the same startup command next time.
 
-## Tech stack
+The ZIP includes a built frontend. Node.js and npm are needed only when editing React. After a frontend change run `npm.cmd ci` once and `npm.cmd run build`, then refresh. For hot reload, leave the backend running and use `npm.cmd run dev` in a second terminal. Vite proxies API requests to port 8000.
 
-- React 18 + TypeScript
-- Vite
-- Tailwind CSS
-- React Router v6
-- Recharts (charts)
-- Lucide React (icons)
-- Local mock data + an in-memory API service layer (no backend required)
+## Try a shift handover
 
-## Getting started
+Sign in as Admin, open Shift handover, and add a task for a fictional patient. Pick the nurse account as recipient, enter a due time and save. Open a private browser window, sign in as Nurse, select Assigned to me, and acknowledge. Reload the Admin window to see the receipt. Leaving the page open also refreshes the ward every 30 seconds.
 
-Requirements: Node.js 18+ and npm.
+## Your database and backups
 
-```bash
-npm install
-npm run dev
-```
+Windows stores the database at `%LOCALAPPDATA%\CareFlow\careflow.db`. To open its folder, press Win+R, enter `%LOCALAPPDATA%\CareFlow` and press Enter. Restarting the app or extracting a newer ZIP does not erase this file. The launcher saves installation-specific secrets in `local-settings.json` in that same directory.
 
-Then open the URL Vite prints (typically `http://localhost:5173`).
+Run `py -3.12 start_careflow.py --backup` to make a timestamped, integrity-checked snapshot under `backups`. For recovery, stop the server, preserve a copy of the current data directory, then copy the chosen backup into the data directory under the name `careflow.db`. On a new PC restore the matching `local-settings.json` too. Store copies securely and separately from the laptop.
 
-Other scripts:
+## Evaluation boundary
 
-```bash
-npm run build     # type-check and build a production bundle to dist/
-npm run preview   # preview the production build locally
-npm run lint       # run ESLint
-```
+Use fictional patient information. This is a single-machine, single-ward pilot build. A live hospital rollout needs patient- and ward-level authorization, complete access/change auditing, a reviewed backup and recovery process, managed accounts, secure hosting, and site-specific validation. The experimental AI features have no clinical validation. Emergency records are tracked in the workspace; they do not page clinical staff.
 
-## Demo login
+## Developer checks
 
-The login page has a role-based sign-in form (Admin / Doctor / Nurse) plus
-one-click demo buttons. Manual credentials:
-
-| Role   | Email                  | Password   |
-|--------|-------------------------|------------|
-| Admin  | admin@careflow.demo     | admin123   |
-| Doctor | doctor@careflow.demo    | doctor123  |
-| Nurse  | nurse@careflow.demo     | nurse123   |
-
-## What you can do
-
-- **Dashboard** — key stats, patient/progress/emergency charts, recent
-  updates, upcoming follow-ups, active emergency alerts, and quick actions.
-- **Patients** — searchable/filterable table; add, edit, assign doctor,
-  assign facility, assign diet, view progress, view full profile.
-- **Patient Details** — full profile, medical history, assigned
-  doctor/facility/diet, progress timeline, recent alerts, and the
-  AI-Assisted Patient Support panel.
-- **Doctors** — staff directory, current patient load, assign a patient,
-  view a doctor's assigned patients, edit availability.
-- **Facilities** — bed/unit capacity with visual occupancy indicators;
-  assign a facility to a patient.
-- **Diet Plans** — create/edit plans (breakfast/lunch/dinner/snacks),
-  assign a plan to a patient, track adherence.
-- **Patient Progress** — per-patient vitals charts (heart rate,
-  temperature, blood pressure, oxygen saturation) and a chronological
-  history; add new progress entries.
-- **Emergency Center** — active/resolved emergencies, assign doctor/
-  facility, escalate, and resolve (with a confirmation dialog). Creating an
-  emergency also raises a notification and flags the patient as requiring
-  attention.
-- **Notifications** — mark as read / mark all as read / delete.
-- **Settings** — profile, account, notification preferences, system
-  settings (frontend-only demo toggles).
-
-All actions update in-memory React state immediately — no page reloads,
-no backend required.
-
-## Project structure
-
-```
-careflow-ai/
-├── index.html
-├── package.json
-├── vite.config.ts
-├── tailwind.config.js
-├── postcss.config.js
-├── tsconfig.json
-├── public/
-│   └── favicon.svg
-└── src/
-    ├── main.tsx
-    ├── App.tsx                 # routes + auth guard
-    ├── index.css
-    ├── types/
-    │   └── index.ts            # all shared TypeScript types
-    ├── data/                   # mock/demo data (patients, doctors, ...)
-    │   ├── patients.ts
-    │   ├── doctors.ts
-    │   ├── facilities.ts
-    │   ├── dietPlans.ts
-    │   ├── progress.ts
-    │   ├── emergencies.ts
-    │   └── notifications.ts
-    ├── services/
-    │   ├── api.ts               # mock API layer — see note below
-    │   └── aiSupport.ts         # mock AI workflow-assessment logic
-    ├── context/
-    │   └── AppContext.tsx       # global state + actions (the "store")
-    ├── utils/
-    │   └── helpers.ts           # formatting, badge tones, validation
-    ├── components/
-    │   ├── layout/               # Sidebar, TopBar, AppLayout
-    │   ├── common/               # Modal, Badge, Toggle, form fields, etc.
-    │   ├── dashboard/            # charts, quick actions, side panels
-    │   ├── patients/             # table, filters, forms, assignment modals
-    │   ├── doctors/               # doctor card + modals
-    │   ├── facilities/            # facility card + assignment modal
-    │   ├── diet/                  # diet plan card + forms
-    │   ├── progress/               # vitals chart, timeline, add-update modal
-    │   └── emergency/              # emergency card + alert modal
-    └── pages/
-        ├── Login.tsx
-        ├── Dashboard.tsx
-        ├── Patients.tsx
-        ├── PatientDetails.tsx
-        ├── Doctors.tsx
-        ├── Facilities.tsx
-        ├── DietPlans.tsx
-        ├── Progress.tsx
-        ├── Emergency.tsx
-        ├── Notifications.tsx
-        ├── Settings.tsx
-        └── NotFound.tsx
-```
-
-## Connecting a real backend later
-
-`src/services/api.ts` is the only place that talks to "the backend." Every
-function there currently reads/writes local mock data and resolves after a
-short simulated delay — but the rest of the app (pages, context) already
-calls this file exactly like it would call a REST API. To wire up a real
-Python FastAPI backend later:
-
-```
-React Frontend  →  API Service (src/services/api.ts)  →  Python FastAPI
-                                                         →  MySQL Database
-                                                         →  AI/ML Module
-```
-
-1. Set a real `API_BASE_URL` in `api.ts`.
-2. Replace each function body with a `fetch(...)` call to the matching
-   endpoint (each function already has a suggested `METHOD /route` comment
-   above it).
-3. Keep function names and return types the same — no other file needs to
-   change.
-
-The same idea applies to `src/services/aiSupport.ts`: swap its local
-scoring logic for a call to a future `/ai/workflow-assessment/:patientId`
-endpoint; the return shape (`AIWorkflowAssessment`) already matches what
-that endpoint should return.
-
-## Notes
-
-- All patient, doctor, and emergency data is **fictional demo data**
-  generated for this project — no real patient information is used.
-- Data lives in React state for the session; refreshing the page resets it
-  back to the seed mock data (there is no backend or persistent database
-  yet — see above).
-- Tables scroll horizontally on small screens so no data is cut off; the
-  sidebar collapses to an off-canvas menu on mobile/tablet widths.
+From the frontend root run `npm.cmd run lint` and `npm.cmd run build`. With backend dependencies installed, run `python -m pytest` inside `careflow-ai-backend`. Tests use a disposable database. The local API explorer is available at `http://127.0.0.1:8000/docs`.

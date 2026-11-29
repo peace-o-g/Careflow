@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef, useId } from 'react';
 import { X } from 'lucide-react';
 
 export default function Modal({
@@ -16,18 +16,19 @@ export default function Modal({
   children: React.ReactNode;
   width?: 'sm' | 'md' | 'lg' | 'xl';
 }) {
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const titleId = useId();
   useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
-    };
-    document.addEventListener('keydown', onKey);
+    const dialog = dialogRef.current;
+    if (!open || !dialog) return;
+    const previousOverflow = document.body.style.overflow;
+    dialog.showModal();
     document.body.style.overflow = 'hidden';
     return () => {
-      document.removeEventListener('keydown', onKey);
-      document.body.style.overflow = '';
+      dialog.close();
+      document.body.style.overflow = previousOverflow;
     };
-  }, [open, onClose]);
+  }, [open]);
 
   if (!open) return null;
 
@@ -39,16 +40,15 @@ export default function Modal({
   }[width];
 
   return (
-    <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-ink-900/45 px-4 py-8 sm:items-center">
-      <div
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="modal-title"
-        className={`w-full ${widthClass} rounded-card bg-surface shadow-pop`}
-      >
+    <dialog
+      ref={dialogRef}
+      onCancel={event => { event.preventDefault(); onClose(); }}
+      aria-labelledby={titleId}
+      className={`m-auto w-[calc(100%-2rem)] ${widthClass} max-h-[92dvh] overflow-auto rounded-card bg-surface p-0 text-ink-900 shadow-pop backdrop:bg-ink-900/45`}
+    >
         <div className="flex items-start justify-between gap-4 border-b border-line px-6 py-4">
           <div>
-            <h2 id="modal-title" className="text-base font-semibold text-ink-900">
+            <h2 id={titleId} className="text-base font-semibold text-ink-900">
               {title}
             </h2>
             {description && <p className="mt-0.5 text-sm text-ink-500">{description}</p>}
@@ -61,8 +61,7 @@ export default function Modal({
             <X size={18} />
           </button>
         </div>
-        <div className="max-h-[75vh] overflow-y-auto px-6 py-5">{children}</div>
-      </div>
-    </div>
+        <div className="px-6 py-5">{children}</div>
+    </dialog>
   );
 }

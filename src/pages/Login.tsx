@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { HeartPulse, Eye, EyeOff, ShieldCheck, Activity, Users } from 'lucide-react';
-import { useApp, DEMO_ACCOUNTS } from '../context/AppContext';
+import { useApp } from '../context/AppContext';
 import type { Role } from '../types';
 import { TextField, SelectField } from '../components/common/FormFields';
 
@@ -12,34 +12,30 @@ const roleOptions = [
 ];
 
 export default function Login() {
-  const { login, loginAsDemo, pushToast } = useApp();
+  const { login } = useApp();
   const navigate = useNavigate();
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [role, setRole] = useState<Role | ''>('');
-  const [remember, setRemember] = useState(true);
+  const [busy, setBusy] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState('');
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
     if (!email || !password || !role) {
       setError('Please fill in email, password, and role.');
       return;
     }
-    const result = login(email, password, role as Role);
+    setBusy(true);
+    const result = await login(email, password, role as Role);
+    setBusy(false);
     if (!result.ok) {
       setError(result.error ?? 'Login failed.');
       return;
     }
-    navigate('/dashboard');
-  };
-
-  const handleDemo = (r: Role) => {
-    loginAsDemo(r);
-    pushToast('info', `Signed in with the demo ${r} account.`);
     navigate('/dashboard');
   };
 
@@ -99,7 +95,7 @@ export default function Login() {
         </div>
 
         <p className="relative text-xs text-brand-100/50">
-          Academic demonstration project · No real patient data is used.
+          CareFlow · Local evaluation workspace
         </p>
       </div>
 
@@ -124,7 +120,7 @@ export default function Login() {
                 Password<span className="text-critical"> *</span>
               </span>
               <div className="relative">
-                <input
+                <input aria-label="Password" autoComplete="current-password" required
                   type={showPassword ? 'text' : 'password'}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
@@ -150,54 +146,14 @@ export default function Login() {
               </p>
             )}
 
-            <div className="flex items-center justify-between text-sm">
-              <label className="flex items-center gap-2 text-ink-700">
-                <input
-                  type="checkbox"
-                  checked={remember}
-                  onChange={(e) => setRemember(e.target.checked)}
-                  className="h-4 w-4 rounded border-line text-brand-700 focus:ring-brand-600"
-                />
-                Remember me
-              </label>
-              <button
-                type="button"
-                onClick={() => pushToast('info', 'Password reset instructions would be emailed in a full deployment.')}
-                className="font-medium text-brand-700 hover:text-brand-800"
-              >
-                Forgot password?
-              </button>
-            </div>
-
             <button
-              type="submit"
+              type="submit" disabled={busy}
               className="w-full rounded-md bg-brand-700 py-2.5 text-sm font-semibold text-white hover:bg-brand-800"
             >
-              Sign in
+              {busy ? 'Signing in…' : 'Sign in'}
             </button>
           </form>
 
-          <div className="mt-6">
-            <div className="flex items-center gap-3">
-              <div className="h-px flex-1 bg-line" />
-              <span className="text-xs text-ink-500">or use a demo account</span>
-              <div className="h-px flex-1 bg-line" />
-            </div>
-            <div className="mt-3 grid grid-cols-3 gap-2">
-              {DEMO_ACCOUNTS.map((acc) => (
-                <button
-                  key={acc.role}
-                  onClick={() => handleDemo(acc.role)}
-                  className="rounded-md border border-line px-2 py-2 text-xs font-medium text-ink-700 hover:border-brand-500 hover:bg-brand-50 hover:text-brand-800"
-                >
-                  {acc.role}
-                </button>
-              ))}
-            </div>
-            <p className="mt-3 text-center text-xs text-ink-500">
-              Demo credentials: admin@careflow.demo / admin123 (also doctor@… and nurse@…)
-            </p>
-          </div>
         </div>
       </div>
     </div>

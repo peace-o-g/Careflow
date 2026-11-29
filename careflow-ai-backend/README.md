@@ -1,3 +1,5 @@
+For the integrated local edition, start with the [project setup guide](../README.md). The Windows launcher generates installation-specific passwords and stores the database under your user profile. The standalone examples below describe developer mode.
+
 # CareFlow AI — Backend
 
 FastAPI + SQLite + SQLAlchemy backend for the CareFlow AI patient-support and
@@ -28,7 +30,7 @@ healthcare-workflow app (BCA academic project). **All data is fictional.**
 | AI risk band (scikit-learn RandomForest) | **Experimental** — trained on **synthetic** data, see §8 |
 | Automated tests (pytest) | Implemented (see §7) |
 | Database migrations (Alembic) | **Not implemented** — tables are created with `create_all`; to change the schema in development, delete `careflow.db` or run `python seed.py --reset` |
-| Token revocation on logout | **Not implemented** — JWTs are stateless; logout discards the token client-side |
+| Token revocation on logout | Implemented — logout revokes the signed token until its expiry |
 | Password reset, account lockout, rate limiting, audit-log table, HTTPS | **Not implemented** |
 | Per-doctor data scoping (a doctor sees all patients) | **Not implemented** |
 

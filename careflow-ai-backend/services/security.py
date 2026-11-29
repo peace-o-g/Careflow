@@ -6,6 +6,8 @@ from __future__ import annotations
 import datetime as dt
 from typing import Any
 
+from uuid import uuid4
+
 import bcrypt
 import jwt
 
@@ -30,7 +32,7 @@ def verify_password(plain_password: str, hashed_password: str) -> bool:
 def create_access_token(subject: str, extra_claims: dict[str, Any] | None = None) -> str:
     now = dt.datetime.now(dt.timezone.utc)
     expire = now + dt.timedelta(minutes=settings.ACCESS_TOKEN_EXPIRE_MINUTES)
-    payload: dict[str, Any] = {"sub": subject, "iat": now, "exp": expire}
+    payload: dict[str, Any] = {"jti": uuid4().hex, "sub": subject, "iat": now, "exp": expire}
     if extra_claims:
         payload.update(extra_claims)
     return jwt.encode(payload, settings.SECRET_KEY, algorithm=ALGORITHM)

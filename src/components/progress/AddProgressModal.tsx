@@ -42,11 +42,13 @@ export default function AddProgressModal({
   const [status, setStatus] = useState<ProgressEntryStatus | ''>('');
   const [notes, setNotes] = useState('');
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const [saveError, setSaveError] = useState('');
   const [submitting, setSubmitting] = useState(false);
 
   useEffect(() => {
     if (open) {
-      setDate(new Date().toISOString().slice(0, 16));
+      const now = new Date();
+      setDate(new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 16));
       setParameter('');
       setValue('');
       setStatus('');
@@ -67,6 +69,7 @@ export default function AddProgressModal({
     setErrors(next);
     if (Object.keys(next).length > 0) return;
 
+    setSaveError('');
     setSubmitting(true);
     try {
       await addProgress({
@@ -78,6 +81,8 @@ export default function AddProgressModal({
         status: status as ProgressEntryStatus,
       });
       onClose();
+    } catch (err) {
+      setSaveError(err instanceof Error ? err.message : 'Unable to save. Try again.');
     } finally {
       setSubmitting(false);
     }
@@ -91,6 +96,7 @@ export default function AddProgressModal({
       description={patientName ? `Log a new vitals entry for ${patientName}.` : 'Log a new vitals entry.'}
     >
       <form onSubmit={handleSubmit} className="space-y-4">
+        {saveError && <p role="alert" className="text-sm text-critical">{saveError}</p>}
         <TextField label="Date & Time" type="datetime-local" value={date} onChange={setDate} error={errors.date} required />
         <SelectField label="Parameter" value={parameter} onChange={(v) => setParameter(v as ProgressParameter)} options={parameterOptions} error={errors.parameter} required />
         <TextField

@@ -1,3 +1,4 @@
+import { useApp } from '../../context/AppContext';
 import React from 'react';
 import { Eye, Stethoscope, Building2, ArrowUpCircle, CheckCircle2 } from 'lucide-react';
 import type { Doctor, EmergencyRecord, Facility, Patient } from '../../types';
@@ -31,6 +32,8 @@ export default function EmergencyCard({
   onEscalate: () => void;
   onResolve: () => void;
 }) {
+  const { currentUser } = useApp();
+
   const resolved = record.status === 'Resolved';
 
   return (
@@ -73,12 +76,12 @@ export default function EmergencyCard({
           <button onClick={onViewPatient} className="flex items-center gap-1.5 rounded-md border border-line bg-surface px-3 py-1.5 text-xs font-medium text-ink-700 hover:bg-line-soft">
             <Eye size={13} /> View Patient
           </button>
-          <button onClick={onAssignDoctor} className="flex items-center gap-1.5 rounded-md border border-line bg-surface px-3 py-1.5 text-xs font-medium text-ink-700 hover:bg-line-soft">
+          {currentUser?.role !== 'Nurse' && <button onClick={onAssignDoctor} className="flex items-center gap-1.5 rounded-md border border-line bg-surface px-3 py-1.5 text-xs font-medium text-ink-700 hover:bg-line-soft">
             <Stethoscope size={13} /> Assign Doctor
-          </button>
-          <button onClick={onAssignFacility} className="flex items-center gap-1.5 rounded-md border border-line bg-surface px-3 py-1.5 text-xs font-medium text-ink-700 hover:bg-line-soft">
+          </button>}
+          {currentUser?.role !== 'Nurse' && <button onClick={onAssignFacility} className="flex items-center gap-1.5 rounded-md border border-line bg-surface px-3 py-1.5 text-xs font-medium text-ink-700 hover:bg-line-soft">
             <Building2 size={13} /> Assign Facility
-          </button>
+          </button>}
           {record.severity !== 'Critical' && (
             <button onClick={onEscalate} className="flex items-center gap-1.5 rounded-md border border-warning/40 bg-surface px-3 py-1.5 text-xs font-medium text-warning hover:bg-warning-100">
               <ArrowUpCircle size={13} /> Escalate

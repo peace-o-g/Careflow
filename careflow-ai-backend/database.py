@@ -8,7 +8,8 @@ SQLAlchemy abstracts the dialect.
 """
 from __future__ import annotations
 
-from sqlalchemy import create_engine
+from fastapi import Request
+from sqlalchemy import create_engine, text
 from sqlalchemy.orm import DeclarativeBase, sessionmaker
 
 from config import settings
@@ -23,10 +24,15 @@ class Base(DeclarativeBase):
     pass
 
 
-def get_db():
+def get_db(request: Request):
     """FastAPI dependency that yields a DB session and always closes it."""
     db = SessionLocal()
     try:
+        if engine.dialect.name == "sqlite":
+            # Serialize check-and-update operations, including capacity checks.
+            # Read snapshots use a deferred transaction and can run concurrently.
+            writing = request.method in {"POST", "PUT", "PATCH", "DELETE"} and request.url.path != "/api/auth/login"
+            db.execute(text("BEGIN IMMEDIATE" if writing else "BEGIN"))
         yield db
     finally:
         db.close()

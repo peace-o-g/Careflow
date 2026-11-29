@@ -109,7 +109,7 @@ class DietPlan(Base):
     created_date: Mapped[dt.date] = mapped_column(Date, default=dt.date.today)
 
     patient: Mapped["Patient | None"] = relationship(
-        "Patient", back_populates="diet_plan_ref", foreign_keys=[patient_id]
+        "Patient", foreign_keys=[patient_id]
     )
 
 
@@ -136,7 +136,7 @@ class Patient(Base):
         String(16), ForeignKey("facilities.id"), nullable=True
     )
     diet_plan_id: Mapped[str | None] = mapped_column(
-        String(16), ForeignKey("diet_plans.id"), nullable=True
+        String(16), ForeignKey("diet_plans.id", use_alter=True, name="fk_patient_diet_plan"), nullable=True
     )
 
     progress_percent: Mapped[int] = mapped_column(Integer, default=0)
@@ -151,7 +151,7 @@ class Patient(Base):
         "Facility", back_populates="patients", foreign_keys=[facility_id]
     )
     diet_plan_ref: Mapped["DietPlan | None"] = relationship(
-        "DietPlan", back_populates="patient", foreign_keys=[diet_plan_id]
+        "DietPlan", foreign_keys=[diet_plan_id]
     )
     progress_entries: Mapped[list["ProgressEntry"]] = relationship(
         "ProgressEntry", back_populates="patient", cascade="all, delete-orphan"
@@ -252,3 +252,21 @@ class DoctorAssignment(Base):
     patient: Mapped["Patient"] = relationship("Patient", back_populates="assignment_history")
     doctor: Mapped["Doctor | None"] = relationship("Doctor", foreign_keys=[doctor_id])
     previous_doctor: Mapped["Doctor | None"] = relationship("Doctor", foreign_keys=[previous_doctor_id])
+
+
+class Handover(Base):
+    __tablename__ = "handovers"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    patient_id: Mapped[str] = mapped_column(ForeignKey("patients.id"), index=True)
+    task: Mapped[str] = mapped_column(String(500))
+    created_by: Mapped[str] = mapped_column(ForeignKey("users.id"))
+    owner_id: Mapped[str] = mapped_column(ForeignKey("users.id"), index=True)
+    due_at: Mapped[dt.datetime] = mapped_column(DateTime)
+    created_at: Mapped[dt.datetime] = mapped_column(DateTime, default=dt.datetime.utcnow)
+    acknowledged_at: Mapped[dt.datetime | None] = mapped_column(DateTime, nullable=True)
+
+
+class RevokedSession(Base):
+    __tablename__ = "revoked_sessions"
+    token_hash: Mapped[str] = mapped_column(String(64), primary_key=True)
+    expires_at: Mapped[int] = mapped_column(Integer, index=True)

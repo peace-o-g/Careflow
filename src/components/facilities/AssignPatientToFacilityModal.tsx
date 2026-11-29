@@ -16,6 +16,7 @@ export default function AssignPatientToFacilityModal({
   const { patients, assignFacilityToPatient } = useApp();
   const [patientId, setPatientId] = useState('');
   const [error, setError] = useState('');
+  const [saveError, setSaveError] = useState('');
   const [submitting, setSubmitting] = useState(false);
 
   useEffect(() => {
@@ -33,10 +34,13 @@ export default function AssignPatientToFacilityModal({
       setError('Please select a patient.');
       return;
     }
+    setSaveError('');
     setSubmitting(true);
     try {
       await assignFacilityToPatient(patientId, facility.id);
       onClose();
+    } catch (err) {
+      setSaveError(err instanceof Error ? err.message : 'Unable to save. Try again.');
     } finally {
       setSubmitting(false);
     }
@@ -45,6 +49,7 @@ export default function AssignPatientToFacilityModal({
   return (
     <Modal open={open} onClose={onClose} title="Assign to Patient" description={`Assign ${facility.name} to a patient.`}>
       <form onSubmit={handleSubmit} className="space-y-4">
+        {saveError && <p role="alert" className="text-sm text-critical">{saveError}</p>}
         <SelectField
           label="Patient"
           value={patientId}

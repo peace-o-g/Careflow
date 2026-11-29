@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Sparkles, ShieldAlert, RefreshCw } from 'lucide-react';
 import type { Patient, ProgressEntry, AIWorkflowAssessment } from '../../types';
-import { generateAIWorkflowAssessment } from '../../services/aiSupport';
+import { useApp } from '../../context/AppContext';
 import Badge from '../common/Badge';
 import { priorityTone, formatDateTime } from '../../utils/helpers';
 
@@ -15,14 +15,13 @@ export default function AIWorkflowPanel({
   const [assessment, setAssessment] = useState<AIWorkflowAssessment | null>(null);
   const [running, setRunning] = useState(false);
 
-  const runAssessment = () => {
-    setRunning(true);
-    // Simulated processing delay — in production this calls the FastAPI
-    // workflow-assessment endpoint instead of running locally.
-    window.setTimeout(() => {
-      setAssessment(generateAIWorkflowAssessment(patient, progress));
-      setRunning(false);
-    }, 500);
+  const { api } = useApp();
+  const [error, setError] = useState('');
+  const runAssessment = async () => {
+    setRunning(true); setError('');
+    try { setAssessment(await api<AIWorkflowAssessment>('/ai/workflow-assessment/' + patient.id)); }
+    catch (err) { setError(err instanceof Error ? err.message : 'Unable to load assessment.'); }
+    finally { setRunning(false); }
   };
 
   return (
@@ -42,6 +41,7 @@ export default function AIWorkflowPanel({
         </button>
       </div>
 
+      {error && <p role="alert" className="text-critical">{error}</p>}
       {!assessment && !running && (
         <p className="mt-3 text-sm text-ink-700">
           Generate a workflow-oriented assessment from this patient's current status and recent

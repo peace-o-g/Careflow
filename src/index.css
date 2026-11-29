@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -53,4 +51,24 @@ body {
 table {
   border-collapse: separate;
   border-spacing: 0;
+}
+
+html { scrollbar-gutter: stable; }
+@media (prefers-reduced-motion: no-preference) {
+  button, nav a, input, select {
+    transition: background-color 120ms ease-out, border-color 120ms ease-out, color 120ms ease-out;
+  }
+}
+
+@layer components {
+  .primary-action { @apply rounded-md bg-brand-700 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-800 disabled:opacity-60; }
+}
+dialog[open] { overscroll-behavior: contain; }
+button:disabled { cursor: wait; }
+@media (prefers-reduced-motion: no-preference) {
+  dialog[open] { animation: dialog-enter 120ms ease-out; }
+  @keyframes dialog-enter {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
 }

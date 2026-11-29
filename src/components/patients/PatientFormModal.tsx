@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import Modal from '../common/Modal';
 import { TextField, NumberField, SelectField, TextAreaField } from '../common/FormFields';
 import { useApp } from '../../context/AppContext';
@@ -49,10 +49,16 @@ export default function PatientFormModal({
   const { addPatient, editPatient } = useApp();
   const [form, setForm] = useState<FormState>(emptyForm);
   const [errors, setErrors] = useState<Partial<Record<keyof FormState, string>>>({});
+  const [saveError, setSaveError] = useState('');
   const [submitting, setSubmitting] = useState(false);
 
+  const opened = useRef<{ patient?: Patient | null } | null>(null);
   useEffect(() => {
-    if (open) {
+    if (!open) { opened.current = null; return; }
+    if (!opened.current || opened.current.patient?.id !== patient?.id) {
+      opened.current = { patient };
+      setSaveError('');
+
       setErrors({});
       setForm(
         patient
@@ -94,11 +100,12 @@ export default function PatientFormModal({
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!validate()) return;
+    setSaveError('');
     setSubmitting(true);
     try {
       if (patient) {
         await editPatient({
-          ...patient,
+          ...(opened.current?.patient ?? patient),
           name: form.name.trim(),
           age: Number(form.age),
           gender: form.gender as Gender,
@@ -133,6 +140,8 @@ export default function PatientFormModal({
         });
       }
       onClose();
+    } catch (err) {
+      setSaveError(err instanceof Error ? err.message : 'Unable to save. Try again.');
     } finally {
       setSubmitting(false);
     }
@@ -147,9 +156,10 @@ export default function PatientFormModal({
       width="lg"
     >
       <form onSubmit={handleSubmit} className="space-y-4">
+        {saveError && <p role="alert" className="text-sm text-critical">{saveError}</p>}
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <TextField label="Full Name" value={form.name} onChange={(v) => update('name', v)} error={errors.name} required />
-          <NumberField label="Age" value={form.age} onChange={(v) => update('age', v)} min={0} max={130} error={errors.age} required />
+          <NumberField label="Age" value={form.age} onChange={(v) => update('age', v)} min={1} max={130} error={errors.age} required />
           <SelectField label="Gender" value={form.gender} onChange={(v) => update('gender', v as Gender)} options={genderOptions} error={errors.gender} required />
           <TextField label="Phone" value={form.phone} onChange={(v) => update('phone', v)} placeholder="+91 90000 00000" error={errors.phone} required />
           <TextField label="Email" value={form.email} onChange={(v) => update('email', v)} type="email" error={errors.email} required />

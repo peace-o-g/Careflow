@@ -48,6 +48,8 @@ export function TextField({
     <FieldWrapper {...rest}>
       <input
         type={type}
+        required={rest.required}
+        aria-invalid={Boolean(rest.error)}
         value={value}
         placeholder={placeholder}
         onChange={(e) => onChange(e.target.value)}
@@ -63,15 +65,17 @@ export function NumberField({
   min,
   max,
   ...rest
-}: BaseProps & { value: number | ''; onChange: (v: number) => void; min?: number; max?: number }) {
+}: BaseProps & { value: number | ''; onChange: (v: number | '') => void; min?: number; max?: number }) {
   return (
     <FieldWrapper {...rest}>
       <input
         type="number"
+        required={rest.required}
+        aria-invalid={Boolean(rest.error)}
         value={value}
         min={min}
         max={max}
-        onChange={(e) => onChange(Number(e.target.value))}
+        onChange={(e) => onChange(e.target.value === '' ? '' : Number(e.target.value))}
         className={`${fieldBase} ${rest.error ? 'border-critical' : 'border-line'}`}
       />
     </FieldWrapper>
@@ -88,6 +92,8 @@ export function TextAreaField({
   return (
     <FieldWrapper {...rest}>
       <textarea
+        required={rest.required}
+        aria-invalid={Boolean(rest.error)}
         value={value}
         rows={rows}
         placeholder={placeholder}
@@ -113,6 +119,8 @@ export function SelectField({
   return (
     <FieldWrapper {...rest}>
       <select
+        required={rest.required}
+        aria-invalid={Boolean(rest.error)}
         value={value}
         onChange={(e) => onChange(e.target.value)}
         className={`${fieldBase} ${rest.error ? 'border-critical' : 'border-line'}`}

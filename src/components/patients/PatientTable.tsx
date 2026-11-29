@@ -1,4 +1,6 @@
+import { useApp } from '../../context/AppContext';
 import React, { useState, useRef, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { MoreVertical, Eye, Pencil, Stethoscope, Building2, Utensils, Activity, Trash2 } from 'lucide-react';
 import type { Doctor, Facility, Patient } from '../../types';
 import Badge from '../common/Badge';
@@ -29,16 +31,51 @@ export default function PatientTable({
   onViewProgress,
   onDelete,
 }: Props) {
+  const { currentUser } = useApp();
+
   const [openMenu, setOpenMenu] = useState<string | null>(null);
+  const [position, setPosition] = useState({ left: 0, top: 0 });
+  const triggerRef = useRef<HTMLButtonElement | null>(null);
   const menuRef = useRef<HTMLDivElement>(null);
 
+  function updatePosition() {
+    const trigger = triggerRef.current;
+    if (!trigger) return;
+    const rect = trigger.getBoundingClientRect();
+    const height = Math.min(300, window.innerHeight - 16);
+    setPosition({
+      left: Math.max(8, Math.min(rect.right - 192, window.innerWidth - 200)),
+      top: rect.bottom + height + 4 < window.innerHeight ? rect.bottom + 4 : Math.max(8, rect.top - height),
+    });
+  }
+
   useEffect(() => {
+    if (!openMenu) return;
+    menuRef.current?.querySelector('button')?.focus({ preventScroll: true });
+    const close = () => setOpenMenu(null);
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        close();
+        triggerRef.current?.focus({ preventScroll: true });
+      }
+    };
     const onClick = (e: MouseEvent) => {
-      if (menuRef.current && !menuRef.current.contains(e.target as Node)) setOpenMenu(null);
+      if (menuRef.current && !menuRef.current.contains(e.target as Node) && !triggerRef.current?.contains(e.target as Node)) setOpenMenu(null);
     };
     document.addEventListener('mousedown', onClick);
-    return () => document.removeEventListener('mousedown', onClick);
-  }, []);
+    document.addEventListener('keydown', onKey);
+    window.addEventListener('resize', close);
+    const onScroll = (e: Event) => {
+      if (e.target !== menuRef.current) updatePosition();
+    };
+    window.addEventListener('scroll', onScroll, true);
+    return () => {
+      document.removeEventListener('mousedown', onClick);
+      document.removeEventListener('keydown', onKey);
+      window.removeEventListener('resize', close);
+      window.removeEventListener('scroll', onScroll, true);
+    };
+  }, [openMenu]);
 
   return (
     <div className="overflow-hidden rounded-card border border-line bg-surface shadow-panel">
@@ -91,16 +128,22 @@ export default function PatientTable({
                   <td className="px-4 py-3 text-xs text-ink-500">{formatDateTime(p.lastUpdate)}</td>
                   <td className="relative px-4 py-3 text-right">
                     <button
-                      onClick={() => setOpenMenu(openMenu === p.id ? null : p.id)}
+                      aria-expanded={openMenu === p.id}
+                      onClick={event => {
+                        triggerRef.current = event.currentTarget;
+                        updatePosition();
+                        setOpenMenu(openMenu === p.id ? null : p.id);
+                      }}
                       className="rounded-md p-1.5 text-ink-500 hover:bg-line-soft hover:text-ink-900"
                       aria-label={`Actions for ${p.name}`}
                     >
                       <MoreVertical size={16} />
                     </button>
-                    {openMenu === p.id && (
+                    {openMenu === p.id && createPortal(
                       <div
                         ref={menuRef}
-                        className="absolute right-4 top-11 z-20 w-48 overflow-hidden rounded-md border border-line bg-surface shadow-pop"
+                        style={position}
+                        className="fixed z-40 max-h-[calc(100dvh-16px)] w-48 overflow-y-auto rounded-md border border-line bg-surface shadow-pop"
                       >
                         {[
                           { label: 'View', icon: Eye, action: onView },
@@ -109,7 +152,7 @@ export default function PatientTable({
                           { label: 'Assign Facility', icon: Building2, action: onAssignFacility },
                           { label: 'Assign Diet', icon: Utensils, action: onAssignDiet },
                           { label: 'View Progress', icon: Activity, action: onViewProgress },
-                        ].map(({ label, icon: Icon, action }) => (
+                        ].filter(item => currentUser?.role !== 'Nurse' || !item.label.startsWith('Assign')).map(({ label, icon: Icon, action }) => (
                           <button
                             key={label}
                             onClick={() => {
@@ -122,7 +165,7 @@ export default function PatientTable({
                             {label}
                           </button>
                         ))}
-                        <button
+                        {currentUser?.role === 'Admin' && <button
                           onClick={() => {
                             onDelete(p);
                             setOpenMenu(null);
@@ -131,8 +174,8 @@ export default function PatientTable({
                         >
                           <Trash2 size={15} />
                           Delete
-                        </button>
-                      </div>
+                        </button>}
+                      </div>, document.body
                     )}
                   </td>
                 </tr>

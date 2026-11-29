@@ -9,25 +9,25 @@ import AssignPlanToPatientModal from '../components/diet/AssignPlanToPatientModa
 import type { DietPlan } from '../types';
 
 export default function DietPlans() {
-  const { dietPlans, getPatient } = useApp();
+  const { currentUser, dietPlans, getPatient } = useApp();
   const [searchParams, setSearchParams] = useSearchParams();
   const [formOpen, setFormOpen] = useState(false);
   const [editingPlan, setEditingPlan] = useState<DietPlan | null>(null);
   const [assignPlan, setAssignPlan] = useState<DietPlan | null>(null);
 
   useEffect(() => {
-    if (searchParams.get('action') === 'add') {
+    if (currentUser?.role !== 'Nurse' && searchParams.get('action') === 'add') {
       setFormOpen(true);
       setSearchParams({}, { replace: true });
     }
-  }, [searchParams, setSearchParams]);
+  }, [searchParams, setSearchParams, currentUser]);
 
   return (
     <div>
       <PageHeader
         title="Diet Plans"
         description={`${dietPlans.length} diet plans on record`}
-        actions={
+        actions={currentUser?.role !== 'Nurse' &&
           <button
             onClick={() => {
               setEditingPlan(null);

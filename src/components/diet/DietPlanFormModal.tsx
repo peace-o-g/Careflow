@@ -36,6 +36,7 @@ export default function DietPlanFormModal({
   const { addDietPlan, editDietPlan } = useApp();
   const [form, setForm] = useState<FormState>(emptyForm);
   const [errors, setErrors] = useState<Partial<Record<keyof FormState, string>>>({});
+  const [saveError, setSaveError] = useState('');
   const [submitting, setSubmitting] = useState(false);
 
   useEffect(() => {
@@ -71,6 +72,7 @@ export default function DietPlanFormModal({
     setErrors(next);
     if (Object.keys(next).length > 0) return;
 
+    setSaveError('');
     setSubmitting(true);
     try {
       const meals = {
@@ -92,6 +94,8 @@ export default function DietPlanFormModal({
         });
       }
       onClose();
+    } catch (err) {
+      setSaveError(err instanceof Error ? err.message : 'Unable to save. Try again.');
     } finally {
       setSubmitting(false);
     }
@@ -100,6 +104,7 @@ export default function DietPlanFormModal({
   return (
     <Modal open={open} onClose={onClose} title={plan ? 'Edit Diet Plan' : 'Create Diet Plan'} width="lg">
       <form onSubmit={handleSubmit} className="space-y-4">
+        {saveError && <p role="alert" className="text-sm text-critical">{saveError}</p>}
         <TextField label="Plan Name" value={form.name} onChange={(v) => update('name', v)} error={errors.name} required />
         <TextField label="Dietary Restrictions" value={form.dietaryRestrictions} onChange={(v) => update('dietaryRestrictions', v)} placeholder="e.g. Low sodium, diabetic-friendly" />
 

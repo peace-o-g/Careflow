@@ -227,7 +227,7 @@ class PatientCreate(PatientBase):
 
 
 class PatientUpdate(PatientBase):
-    pass
+    last_update: Optional[UTCDateTime] = None
 
 
 class PatientOut(PatientBase):

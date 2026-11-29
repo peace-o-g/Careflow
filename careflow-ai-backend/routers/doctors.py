@@ -37,8 +37,11 @@ def _with_patient_count(db: Session, doctor: models.Doctor) -> DoctorOut:
 
 @router.get("", response_model=list[DoctorOut])
 def list_doctors(db: Session = Depends(get_db), _user: models.User = Depends(get_current_user)):
-    doctors = db.query(models.Doctor).order_by(models.Doctor.id).all()
-    return [_with_patient_count(db, d) for d in doctors]
+    rows = (db.query(models.Doctor, func.count(models.Patient.id))
+            .outerjoin(models.Patient, models.Patient.assigned_doctor_id == models.Doctor.id)
+            .group_by(models.Doctor.id).order_by(models.Doctor.id).all())
+    return [DoctorOut.model_validate(doctor).model_copy(update={"current_patient_count": count})
+            for doctor, count in rows]
 
 
 @router.post("", response_model=DoctorOut, status_code=status.HTTP_201_CREATED)

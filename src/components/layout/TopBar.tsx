@@ -45,6 +45,7 @@ export default function TopBar({ title, onMenuClick }: { title: string; onMenuCl
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             type="search"
+            aria-label="Search patients"
             placeholder="Search patients…"
             className="w-full rounded-md border border-line bg-canvas py-2 pl-9 pr-3 text-sm text-ink-900 placeholder:text-ink-300 focus:border-brand-600 focus:bg-surface focus:ring-1 focus:ring-brand-600"
           />

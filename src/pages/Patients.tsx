@@ -15,7 +15,7 @@ import type { Patient } from '../types';
 const emptyFilters: PatientFilterState = { search: '', status: '', priority: '', doctorId: '', facilityId: '' };
 
 export default function Patients() {
-  const { patients, doctors, facilities, getDoctor, getFacility, removePatient } = useApp();
+  const { patients, doctors, facilities, getDoctor, getFacility, removePatient, pushToast } = useApp();
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
 
@@ -114,8 +114,9 @@ export default function Patients() {
       <ConfirmDialog
         open={!!deleteTarget}
         onCancel={() => setDeleteTarget(null)}
-        onConfirm={() => {
-          if (deleteTarget) removePatient(deleteTarget.id);
+        onConfirm={async () => {
+          try { if (deleteTarget) await removePatient(deleteTarget.id); }
+          catch (err) { pushToast('error', err instanceof Error ? err.message : 'Save failed.'); return; }
           setDeleteTarget(null);
         }}
         title="Remove this patient?"

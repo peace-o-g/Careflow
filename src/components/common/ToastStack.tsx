@@ -15,7 +15,7 @@ export default function ToastStack() {
   if (toasts.length === 0) return null;
 
   return (
-    <div className="fixed bottom-5 right-5 z-[70] flex w-full max-w-sm flex-col gap-2">
+    <div className="pointer-events-none fixed bottom-5 right-5 z-[70] flex w-[calc(100%-2.5rem)] max-w-sm flex-col gap-2">
       {toasts.map((toast) => {
         const config = toneConfig[toast.tone];
         const Icon = config.icon;
@@ -30,7 +30,7 @@ export default function ToastStack() {
             <button
               onClick={() => dismissToast(toast.id)}
               aria-label="Dismiss notification"
-              className="text-ink-500 hover:text-ink-900"
+              className="pointer-events-auto text-ink-500 hover:text-ink-900"
             >
               <X size={16} />
             </button>

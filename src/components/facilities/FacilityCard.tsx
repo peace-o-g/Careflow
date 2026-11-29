@@ -1,3 +1,4 @@
+import { useApp } from '../../context/AppContext';
 import React from 'react';
 import { BedDouble, UserPlus } from 'lucide-react';
 import type { Facility } from '../../types';
@@ -5,6 +6,8 @@ import Badge from '../common/Badge';
 import { occupancyTone } from '../../utils/helpers';
 
 export default function FacilityCard({ facility, onAssign }: { facility: Facility; onAssign: () => void }) {
+  const { currentUser } = useApp();
+
   const tone = occupancyTone(facility.occupied, facility.totalCapacity);
   const ratio = facility.totalCapacity === 0 ? 0 : (facility.occupied / facility.totalCapacity) * 100;
   const available = facility.totalCapacity - facility.occupied;
@@ -40,13 +43,13 @@ export default function FacilityCard({ facility, onAssign }: { facility: Facilit
         </p>
       </div>
 
-      <button
+      {currentUser?.role !== 'Nurse' && <button
         onClick={onAssign}
         disabled={available <= 0}
         className="mt-4 flex w-full items-center justify-center gap-1.5 rounded-md border border-line py-2 text-xs font-medium text-ink-700 hover:bg-line-soft disabled:cursor-not-allowed disabled:opacity-50"
       >
         <UserPlus size={13} /> Assign to Patient
-      </button>
+      </button>}
     </div>
   );
 }

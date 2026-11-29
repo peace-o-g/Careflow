@@ -37,7 +37,7 @@ export default function ProgressChart({ entries, parameter }: { entries: Progres
             contentStyle={{ borderRadius: 8, borderColor: '#DEE7E8', fontSize: 12 }}
             formatter={(_: number, __: string, item) => [item.payload.raw, parameter]}
           />
-          <Line type="monotone" dataKey="value" stroke="#12808C" strokeWidth={2} dot={{ r: 3 }} activeDot={{ r: 5 }} />
+          <Line isAnimationActive={false} type="monotone" dataKey="value" stroke="#12808C" strokeWidth={2} dot={{ r: 3 }} activeDot={{ r: 5 }} />
         </LineChart>
       </ResponsiveContainer>
     </div>
