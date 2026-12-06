@@ -74,11 +74,14 @@ def main():
     if not marker.exists() or marker.read_text() != digest:
         subprocess.run([str(python), '-m', 'pip', 'install', '-r', str(requirements)], check=True)
         marker.write_text(digest)
-    env = {**os.environ, **config, 'DATABASE_URL': 'sqlite:///' + DATABASE.as_posix(),
-           'AUTO_SEED_ON_STARTUP': 'true', 'ACCESS_TOKEN_EXPIRE_MINUTES': '60'}
+    env = {
+        **os.environ,
+        **config,
+        'AUTO_SEED_ON_STARTUP': 'true',
+        'ACCESS_TOKEN_EXPIRE_MINUTES': '60',
+    }
     print('Open http://127.0.0.1:8000 in your browser. Press Ctrl+C to stop.', flush=True)
     print('For sign-in details, open another terminal and run: py -3.12 start_careflow.py --accounts', flush=True)
-    print('Database:', DATABASE, flush=True)
     result = subprocess.run([str(python), '-m', 'uvicorn', 'main:app', '--host', '127.0.0.1',
                              '--port', '8000'], cwd=BACKEND, env=env)
     raise SystemExit(result.returncode)
